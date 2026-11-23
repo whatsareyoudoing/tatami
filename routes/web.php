@@ -16,6 +16,7 @@ use App\Http\Controllers\Backend\ProductController;
 use App\Http\Controllers\Backend\UserController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
@@ -30,6 +31,8 @@ Route::get('/artikel/{slug}', [ArticleController::class, 'show'])->name('blog.sh
 Route::get('/kontak', function () {
     return view('frontend/kontak');
 });
+// Form "Hubungi Kami" -> email toko (maksimal 5 pesan per menit, mencegah spam)
+Route::post('/kontak', [ContactController::class, 'send'])->middleware('throttle:5,1')->name('contact.send');
 Route::get('/custom-tatami', function () {
     return view('frontend/custom');
 });

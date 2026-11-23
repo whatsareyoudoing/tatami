@@ -245,3 +245,8 @@
 .article-content table { width: 100%; border-collapse: collapse; }
 .article-content th, .article-content td { border: 1px solid #dee2e6; padding: .5rem; }
 .article-content a { color: #245237; }
+
+/* ---------- Form "Hubungi Kami" (partials/frontend/contact-form) ---------- */
+.contact-form .form-label { font-size: .875rem; font-weight: 500; margin-bottom: .25rem; }
+.contact-form .form-control:not(.is-invalid) { border-color: transparent; }
+.contact-form .form-control:focus { border-color: #245237; box-shadow: 0 0 0 .2rem rgba(36, 82, 55, .15); }

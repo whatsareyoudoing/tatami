@@ -21,22 +21,8 @@
                         Email : tatamiindonesia@gmail.com
                     </span>
                 </div>
-                <div class="col-12 col-md-6">
-                    <form action="" method="post">
-                        <div class="mb-3">
-                            <label for="kontak-nama" class="form-label">Nama</label>
-                            <input type="text" class="form-control" id="kontak-nama" placeholder="Masukkan nama">
-                        </div>
-                        <div class="mb-3">
-                            <label for="kontak-email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="kontak-email" placeholder="Masukkan email">
-                        </div>
-                        <div class="mb-3">
-                            <label for="kontak-pesan" class="form-label">Pesan</label>
-                            <textarea class="form-control" id="kontak-pesan" rows="3" placeholder="Masukkan pesan"></textarea>
-                        </div>
-                        <button class="btn btn-tatami">Kirim</button>
-                    </form>
+                <div class="col-12 col-md-6" id="kontak">
+                    @include('partials.frontend.contact-form')
                 </div>
             </div>
             <div class="row">

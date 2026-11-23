@@ -166,6 +166,37 @@
 
         </div>
     </div>
+
+    {{-- Galeri pemasangan --}}
+    <div class="container my-5">
+        <div class="row g-3">
+            @foreach (['custom-7.jpg', 'custom-2.jpg', 'custom-5.jpg', 'custom-4.jpg'] as $foto)
+                <div class="col-12 col-sm-6">
+                    <img src="@asset('images/site/' . $foto)" alt="Contoh pemasangan tatami custom" class="img-fluid rounded-3 w-100" loading="lazy">
+                </div>
+            @endforeach
+        </div>
+    </div>
+
+    {{-- Hubungi Kami --}}
+    <div class="container mb-5 pt-3" id="kontak">
+        <div class="row g-4 g-lg-5">
+            <div class="col-12 col-md-6">
+                <h2 class="h5 fw-bold mb-2">Hubungi Kami</h2>
+                <h3 class="display-6 fw-bold mb-3">Konsultasi atau Tanya Lebih Lanjut</h3>
+                <p class="small">Central Industrial Park (CIP), Blok Gamma No. 09 (Jl. Raya Lingkar Timur Km. 4), Desa Kemiri, Sidoarjo, Jawa Timur, 61234</p>
+                <div class="d-flex gap-3 fs-3 my-3">
+                    @foreach (['6282141389687' => '0821-4138-9687', '62817747431' => '0817-747-431'] as $nomor => $label)
+                        <a href="https://wa.me/{{ $nomor }}" class="color-tatami" target="_blank" rel="noopener" aria-label="WhatsApp {{ $label }}"><i class="fab fa-whatsapp"></i></a>
+                    @endforeach
+                </div>
+                <p class="small fw-bold mb-0">Email: <a href="mailto:tatamiindonesia@gmail.com" class="color-tatami text-decoration-none">tatamiindonesia@gmail.com</a></p>
+            </div>
+            <div class="col-12 col-md-6">
+                @include('partials.frontend.contact-form')
+            </div>
+        </div>
+    </div>
 {{--  --}}
 
 
