@@ -3,6 +3,15 @@
    Sebelumnya CSS ini di-copy di setiap halaman frontend.
    ========================================================= */
 
+/* Lebar isi di desktop sama dengan tatamiindonesia.id (Elementor: 1140px + padding kolom Bootstrap).
+   Tablet & mobile tetap memakai ukuran bawaan Bootstrap. */
+@media (min-width: 1200px) {
+    .container { max-width: 1164px; }
+}
+
+/* Carousel beranda selebar layar; foto beda rasio dipotong rata (object-fit) supaya tinggi slide sama */
+.hero-carousel .carousel-item img { aspect-ratio: 16 / 9; max-height: 80vh; object-fit: cover; }
+
 .color-tatami {
     color: #245237;
 }
@@ -17,9 +26,31 @@
     background-color: #239452 !important;
     border-color: var(--bs-btn-hover-border-color);
 }
+/* ---------- Footer ---------- */
+.footer-title { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #245237; margin-bottom: 1rem; }
+/* Desktop: judul kolom setinggi logo footer (47px) supaya sejajar dengan tulisan "Tatami Indonesia" */
+@media (min-width: 992px) {
+    .footer-title { display: flex; align-items: center; min-height: 47px; }
+}
+.footer-links li + li { margin-top: .5rem; }
+.footer-links a { color: #6c757d; font-size: .875rem; text-decoration: none; transition: color .2s ease; }
+.footer-links a:hover { color: #245237; }
+.footer-social {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #eef5f0; color: #245237; text-decoration: none; transition: background-color .2s ease, color .2s ease;
+}
+.footer-social:hover { background: #245237; color: #fff; }
+
 .page-link:hover {
     color: #245237 !important;
 }
+
+/* ---------- Jarak kiri-kanan halaman (padding .container = setengah --bs-gutter-x) ----------
+   HP: 20px, tablet: 24px, desktop: 12px bawaan Bootstrap (layar lebar sudah punya ruang kosong di samping) */
+.container { --bs-gutter-x: 2.5rem; }
+@media (min-width: 576px) { .container { --bs-gutter-x: 3rem; } }
+@media (min-width: 992px) { .container { --bs-gutter-x: 1.5rem; } }
 
 /* ---------- Toko ---------- */
 .product-card { transition: box-shadow .4s var(--ease-smooth), transform .4s var(--ease-smooth); }

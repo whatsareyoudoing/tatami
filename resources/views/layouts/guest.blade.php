@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title') · Tatami Indonesia</title>
 
+    <link rel="icon" href="@asset('images/site/cropped-icon-website-1.png')">
+    <link rel="apple-touch-icon" href="@asset('images/site/cropped-icon-website-1.png')">
     <link rel="stylesheet" href="@asset('css/bootstrap.min.css')">
     <link rel="stylesheet" href="@asset('fontawesome-free/css/all.min.css')">
     <link rel="stylesheet" href="@asset('css/admin.css')">

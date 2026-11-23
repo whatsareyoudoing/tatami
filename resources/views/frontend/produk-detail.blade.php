@@ -211,7 +211,7 @@
         var stockInfo = document.getElementById('stock-info');
 
         function rupiah(value) {
-            return 'Rp' + Number(value).toLocaleString('id-ID');
+            return 'Rp. ' + Number(value).toLocaleString('id-ID');
         }
 
         function setActiveThumb(matcher) {
@@ -254,7 +254,7 @@
                 return;
             }
             button.addEventListener('click', function () {
-                mainVideo.innerHTML = '<iframe src="' + button.dataset.embed + '" title="Video produk" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="border:0;"></iframe>';
+                mainVideo.innerHTML = '<iframe src="' + button.dataset.embed + '" title="Video produk" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="border:0; width:100%; height:100%;"></iframe>';
             });
         }
         if (mainVideo) {

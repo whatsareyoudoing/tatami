@@ -5,9 +5,44 @@
 @section('content')
 
 {{-- content --}}
-    <div class="container-fluid bg-light">
-        <div class="container d-flex justify-content-center" data-reveal="down">
-            <img src="@asset('images/site/welcome-image-New.jpg')" class="img-fluid" alt="...">
+    <div class="container-fluid bg-light px-0">
+        @php
+            // Banner carousel beranda: tambahkan file gambar di public/images/site lalu daftarkan di sini
+            $slides = [
+                'images/site/welcome-image-New.jpg',
+                'images/site/hero-ruang-tatami.jpg',
+                'images/site/hero-santai-tatami.jpg',
+                'images/site/hero-meja-tatami.jpg',
+                'images/site/hero-tatami-warna.jpg',
+            ];
+        @endphp
+        <div class="hero-carousel" data-reveal="down">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                @if (count($slides) > 1)
+                    <div class="carousel-indicators">
+                        @foreach ($slides as $i => $slide)
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ $i }}" @class(['active' => $i === 0]) @if ($i === 0) aria-current="true" @endif aria-label="Slide {{ $i + 1 }}"></button>
+                        @endforeach
+                    </div>
+                @endif
+                <div class="carousel-inner">
+                    @foreach ($slides as $i => $slide)
+                        <div @class(['carousel-item', 'active' => $i === 0]) data-bs-interval="5000">
+                            <img src="@asset($slide)" class="d-block w-100" alt="Tatami Indonesia">
+                        </div>
+                    @endforeach
+                </div>
+                @if (count($slides) > 1)
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Sebelumnya</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Berikutnya</span>
+                    </button>
+                @endif
+            </div>
         </div>
     </div>
 

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Beranda') · Tatami Indonesia</title>
 
+    <link rel="icon" href="@asset('images/site/cropped-icon-website-1.png')">
+    <link rel="apple-touch-icon" href="@asset('images/site/cropped-icon-website-1.png')">
     <link rel="stylesheet" href="@asset('css/bootstrap.min.css')">
     <link rel="stylesheet" href="@asset('fontawesome-free/css/all.min.css')">
     <link rel="stylesheet" href="@asset('css/app.css')">
@@ -27,6 +29,8 @@
     {{-- Konfirmasi untuk form dengan atribut data-confirm (misalnya hapus barang di keranjang) --}}
     <script src="@asset('js/admin.js')"></script>
     @include('partials.frontend.translate')
+    {{-- Live chat --}}
+    @include('partials.frontend.tawk')
     @stack('scripts')
 </body>
 </html>

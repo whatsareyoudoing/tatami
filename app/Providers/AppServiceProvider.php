@@ -38,9 +38,9 @@ class AppServiceProvider extends ServiceProvider
         // @asset('css/admin.css') -> /css/admin.css?v=1730000000
         // Versi = waktu file terakhir diubah, jadi browser boleh cache lama (lihat public/.htaccess)
         // tapi langsung mengambil file baru begitu isinya berubah.
-        // @rupiah(193000) -> Rp193.000
+        // @rupiah(193000) -> Rp 193.000 (setelah mengubah directive ini, jalankan php artisan view:clear)
         Blade::directive('rupiah', function (string $value) {
-            return "<?php echo 'Rp' . number_format((int) ({$value}), 0, ',', '.'); ?>";
+            return "<?php echo 'Rp. ' . number_format((int) ({$value}), 0, ',', '.'); ?>";
         });
 
         Blade::directive('asset', function (string $path) {
