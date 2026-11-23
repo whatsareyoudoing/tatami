@@ -11,6 +11,8 @@
 
 /* Carousel beranda selebar layar; foto beda rasio dipotong rata (object-fit) supaya tinggi slide sama */
 .hero-carousel .carousel-item img { aspect-ratio: 16 / 9; max-height: 80vh; object-fit: cover; }
+/* Geser slide lebih pelan & halus (bawaan Bootstrap .6s ease-in-out); JS Bootstrap ikut membaca durasi ini */
+.hero-carousel .carousel-item { transition: transform 1.2s cubic-bezier(.65, 0, .35, 1); }
 
 .color-tatami {
     color: #245237;
@@ -189,6 +191,26 @@
 @keyframes fade-in-down {
     from { opacity: 0; transform: translate3d(0, -100%, 0); }
     to { opacity: 1; transform: none; }
+}
+
+/* ---------- Logo klien di halaman Tentang: bergeser terus, berhenti saat disentuh kursor ---------- */
+.brand-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.brand-track { display: flex; width: max-content; animation: brand-scroll 40s linear infinite; }
+.brand-marquee:hover .brand-track { animation-play-state: paused; }
+.brand-item { flex: 0 0 auto; width: 180px; padding: 0 1.5rem; }
+.brand-item img { width: 100%; height: 130px; object-fit: contain; transition: transform .3s; }
+.brand-item:hover img { transform: scale(1.08); }
+@media (max-width: 767.98px) {
+    .brand-item { width: 130px; padding: 0 1rem; }
+    .brand-item img { height: 90px; }
+}
+/* Geser sejauh satu daftar (setengah track) lalu ulang dari awal tanpa terlihat loncat */
+@keyframes brand-scroll {
+    to { transform: translateX(-50%); }
 }
 
 /* Detail artikel */

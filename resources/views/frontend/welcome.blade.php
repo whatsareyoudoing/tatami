@@ -17,7 +17,7 @@
             ];
         @endphp
         <div class="hero-carousel" data-reveal="down">
-            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-pause="false">
                 @if (count($slides) > 1)
                     <div class="carousel-indicators">
                         @foreach ($slides as $i => $slide)

@@ -67,72 +67,32 @@
                     Brand yang Menggunakan Tatami Indonesia
                 </h3>
             </div>
-            <div class="row d-flex justify-content-center">
-                <div class="col-6 col-md-2">
-                    <a href="https://tarakanita.sch.id/page/ppdb" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/02-Logo-Tarakanita.jpg')" alt="Logo Tarakanita">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://linktr.ee/archid.db" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/03-Logo-Archid.jpg')" alt="Logo Archid">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://linktr.ee/guriramen.id" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/01-Logo-Guri.jpg')" alt="Logo Guri">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://www.mysantika.com/indonesia/bandung/hotel-santika-pasir-kaliki" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/04-Logo-Santika.jpg')" alt="Logo Santika">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://theonsenresort.com/" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/05-Logo-Onsen.jpg')" alt="Logo Onsen">
-                    </a>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6 col-md-2">
-                    <a href="https://linktr.ee/ryokan.bsd" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/07-Logo-Machiya.jpg')" alt="Logo Machiya">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://linktr.ee/soomaison" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/06-Logo-Soo-Maison.jpg')" alt="Logo Soo Maison">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://linktr.ee/kikugawa_jkt" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/08-Logo-Kikugawa.jpg')" alt="Logo Kikugawa">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://theamartya.com/v2/" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/10-Logo-the-Amartya.jpg')" alt="Logo The Amartya">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://heylink.me/malinohighlands/" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/11-Logo-Malino.jpg')" alt="Logo Malino">
-                    </a>
-                </div>
-
-                <div class="col-6 col-md-2">
-                    <a href="https://www.sushimibali.com/" target="_blank">
-                        <img class="img-fluid" src="@asset('images/site/12-Logo-Sushimi.jpg')" alt="Logo Sushimi">
-                    </a>
+            @php
+                // Logo klien: [file di public/images/site, nama, link]
+                $brands = [
+                    ['02-Logo-Tarakanita.jpg', 'Tarakanita', 'https://tarakanita.sch.id/page/ppdb'],
+                    ['03-Logo-Archid.jpg', 'Archid', 'https://linktr.ee/archid.db'],
+                    ['01-Logo-Guri.jpg', 'Guri', 'https://linktr.ee/guriramen.id'],
+                    ['04-Logo-Santika.jpg', 'Santika', 'https://www.mysantika.com/indonesia/bandung/hotel-santika-pasir-kaliki'],
+                    ['05-Logo-Onsen.jpg', 'Onsen', 'https://theonsenresort.com/'],
+                    ['07-Logo-Machiya.jpg', 'Machiya', 'https://linktr.ee/ryokan.bsd'],
+                    ['06-Logo-Soo-Maison.jpg', 'Soo Maison', 'https://linktr.ee/soomaison'],
+                    ['08-Logo-Kikugawa.jpg', 'Kikugawa', 'https://linktr.ee/kikugawa_jkt'],
+                    ['10-Logo-the-Amartya.jpg', 'The Amartya', 'https://theamartya.com/v2/'],
+                    ['11-Logo-Malino.jpg', 'Malino', 'https://heylink.me/malinohighlands/'],
+                    ['12-Logo-Sushimi.jpg', 'Sushimi', 'https://www.sushimibali.com/'],
+                ];
+            @endphp
+            {{-- Logo bergeser terus; daftar ditulis 2x supaya putarannya menyambung tanpa jeda --}}
+            <div class="brand-marquee">
+                <div class="brand-track">
+                    @foreach ([false, true] as $duplikat)
+                        @foreach ($brands as [$file, $nama, $link])
+                            <a href="{{ $link }}" target="_blank" rel="noopener" class="brand-item" @if ($duplikat) aria-hidden="true" tabindex="-1" @endif>
+                                <img src="@asset('images/site/' . $file)" alt="Logo {{ $nama }}" loading="lazy">
+                            </a>
+                        @endforeach
+                    @endforeach
                 </div>
             </div>
         </div>
