@@ -35,6 +35,9 @@
 .footer-links li + li { margin-top: .5rem; }
 .footer-links a { color: #6c757d; font-size: .875rem; text-decoration: none; transition: color .2s ease; }
 .footer-links a:hover { color: #245237; }
+/* Warna oranye Shopee; !important mengalahkan .btn:hover hijau di atas */
+.btn-shopee { color: #ee4d2d; border-color: #ee4d2d; }
+.btn.btn-shopee:hover { color: #fff !important; background-color: #ee4d2d !important; border-color: #ee4d2d; }
 .footer-social {
     display: inline-flex; align-items: center; justify-content: center;
     width: 36px; height: 36px; border-radius: 50%;

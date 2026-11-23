@@ -63,8 +63,8 @@
       <div class="col-12 col-sm-6 col-md-2 col-lg-auto">
         <h6 class="footer-title">Belanja Juga di</h6>
         <div class="d-flex flex-wrap gap-2">
-          <a href="https://www.tokopedia.com/tatamiindonesia" class="btn btn-sm btn-outline-success" target="_blank" rel="noopener">Tokopedia</a>
-          <a href="https://shopee.co.id/tatamiindonesia" class="btn btn-sm btn-outline-warning" target="_blank" rel="noopener">Shopee</a>
+          <a href="https://www.tokopedia.com/tatamiindonesia" class="btn btn-sm btn-outline-success d-inline-flex align-items-center gap-2" target="_blank" rel="noopener"><img src="@asset('images/site/tokopedia-ico.png')" alt="" width="20" height="20">Tokopedia</a>
+          <a href="https://shopee.co.id/tatamiindonesia" class="btn btn-sm btn-shopee d-inline-flex align-items-center gap-2" target="_blank" rel="noopener"><img src="@asset('images/site/shopee-ico.png')" alt="" width="20" height="20">Shopee</a>
         </div>
       </div>
     </div>
