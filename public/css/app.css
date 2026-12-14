@@ -119,7 +119,8 @@
 .page-hero {
     position: relative;
     color: #fff;
-    padding: 2.75rem 0 3rem;
+    /* padding: 2.75rem 0 3rem; */
+    padding: 1rem 0 1rem;
     background-color: #1b4029;
     background-image:
         repeating-linear-gradient(90deg, transparent 0 158px, rgba(255, 255, 255, .07) 158px 160px),

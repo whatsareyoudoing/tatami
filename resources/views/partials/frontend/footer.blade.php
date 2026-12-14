@@ -2,7 +2,7 @@
      Kontak & media sosial sama dengan footer tatamiindonesia.id --}}
 @php
     $footerKategori = \App\Models\Category::oldest('id')->get(['name', 'slug']);
-    $whatsapp = ['6282141389687' => '0821-4138-9687', '62817747431' => '0817-747-431', '6281330898390' => '0813-3089-8390'];
+    $whatsapp = ['62817747431' => '0817-747-431','6282141389687' => '0821-4138-9687', '6281330898390' => '0813-3089-8390'];
 @endphp
 
 <footer class="site-footer bg-white border-top pt-5">
